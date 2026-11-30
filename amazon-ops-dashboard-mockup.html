@@ -1,0 +1,362 @@
+<div id="amz-ops" class="app" aria-label="亚马逊运营中台 界面原型">
+  <style>
+    #amz-ops{
+      --bg: light-dark(#f3f4f6, #101216);
+      --surface: light-dark(#ffffff, #171b22);
+      --surface-2: light-dark(#f8f9fb, #1e232d);
+      --border: light-dark(#e5e7eb, #2a303c);
+      --text: light-dark(#1f2430, #e8eaee);
+      --muted: light-dark(#6b7280, #98a1b0);
+      --primary: light-dark(#2563eb, #6a9df8);
+      --primary-soft: light-dark(#eef4ff, #1d2a44);
+      --red: light-dark(#dc2626, #f87171);
+      --red-soft: light-dark(#fef2f2, #301c20);
+      --amber: light-dark(#b45309, #fbbf24);
+      --amber-soft: light-dark(#fffbeb, #2a2112);
+      --green: light-dark(#15803d, #4ade80);
+      --green-soft: light-dark(#f0fdf4, #13241a);
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      min-height: 640px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    #amz-ops *, #amz-ops *::before, #amz-ops *::after{ box-sizing: border-box; }
+    #amz-ops button{ font-family: inherit; font-size: inherit; color: inherit; }
+    #amz-ops .sidebar{
+      width: 212px; flex: 0 0 212px; background: var(--surface);
+      border-right: 1px solid var(--border); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px;
+    }
+    #amz-ops .brand{ display:flex; align-items:center; gap:9px; padding: 4px 8px 14px; font-weight:600; font-size:15px; }
+    #amz-ops .brand .logo{ width:28px; height:28px; border-radius:7px; background: linear-gradient(135deg, #2563eb, #7c3aed); color:#fff; display:grid; place-items:center; flex:0 0 auto; }
+    #amz-ops .nav-item{
+      display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:0; background:transparent;
+      border-radius:8px; color: var(--muted); cursor:pointer; text-align:left;
+    }
+    #amz-ops .nav-item svg{ width:17px; height:17px; flex:0 0 auto; }
+    #amz-ops .nav-item:hover{ background: var(--surface-2); color: var(--text); }
+    #amz-ops .nav-item.active{ background: var(--primary-soft); color: var(--primary); font-weight:500; }
+    #amz-ops .nav-group{ margin-top:10px; padding:0 10px 4px; font-size:11px; color:var(--muted); letter-spacing:.04em; }
+    #amz-ops .main{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+    #amz-ops .topbar{
+      height:56px; flex:0 0 auto; display:flex; align-items:center; gap:14px; padding:0 20px;
+      background: var(--surface); border-bottom:1px solid var(--border);
+    }
+    #amz-ops .topbar h1{ font-size:16px; font-weight:600; margin:0; }
+    #amz-ops .topbar .spacer{ flex:1; }
+    #amz-ops .select{
+      display:flex; align-items:center; gap:6px; background: var(--surface-2); border:1px solid var(--border);
+      border-radius:8px; padding:6px 10px; color:var(--text); cursor:pointer; font-size:13px;
+    }
+    #amz-ops .select svg{ width:14px; height:14px; color:var(--muted); }
+    #amz-ops .avatar{ display:flex; align-items:center; gap:8px; }
+    #amz-ops .avatar .dot{ width:30px; height:30px; border-radius:50%; background:var(--primary-soft); color:var(--primary); display:grid; place-items:center; font-weight:600; font-size:13px; }
+    #amz-ops .content{ padding:20px; display:flex; flex-direction:column; gap:16px; }
+    #amz-ops .view{ display:flex; flex-direction:column; gap:16px; }
+    #amz-ops .view[hidden]{ display:none; }
+    #amz-ops .kpis{ display:grid; grid-template-columns: repeat(5, 1fr); gap:12px; }
+    #amz-ops .kpi{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    #amz-ops .kpi .label{ color:var(--muted); font-size:12px; }
+    #amz-ops .kpi .value{ font-size:22px; font-weight:600; margin-top:4px; font-variant-numeric: tabular-nums; }
+    #amz-ops .kpi .sub{ font-size:12px; margin-top:4px; display:flex; align-items:center; gap:6px; }
+    #amz-ops .up{ color:var(--green); } #amz-ops .down{ color:var(--red); }
+    #amz-ops .panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    #amz-ops .panel-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    #amz-ops .panel-head h2{ font-size:14px; font-weight:600; margin:0; }
+    #amz-ops .panel-head .hint{ font-size:12px; color:var(--muted); }
+    #amz-ops .panel-head .spacer{ flex:1; }
+    #amz-ops .grid-2{ display:grid; grid-template-columns: 1fr 1.4fr; gap:16px; }
+    #amz-ops .table{ width:100%; border-collapse:collapse; font-size:13px; }
+    #amz-ops .table th{ text-align:left; color:var(--muted); font-weight:500; padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    #amz-ops .table td{ padding:9px 10px; border-bottom:1px solid var(--border); }
+    #amz-ops .table tr:last-child td{ border-bottom:0; }
+    #amz-ops .num{ font-variant-numeric: tabular-nums; }
+    #amz-ops .tag{ display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:2px 9px; font-size:12px; font-weight:500; }
+    #amz-ops .tag-red{ background:var(--red-soft); color:var(--red); }
+    #amz-ops .tag-amber{ background:var(--amber-soft); color:var(--amber); }
+    #amz-ops .tag-green{ background:var(--green-soft); color:var(--green); }
+    #amz-ops .tag-gray{ background:var(--surface-2); color:var(--muted); }
+    #amz-ops .btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:var(--surface-2); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+    #amz-ops .btn:hover{ border-color:var(--primary); color:var(--primary); }
+    #amz-ops .btn-primary{ background:var(--primary); border-color:var(--primary); color:#fff; }
+    #amz-ops .btn-primary:hover{ color:#fff; opacity:.9; }
+    #amz-ops .btn svg{ width:14px; height:14px; }
+    #amz-ops .chart-wrap{ position:relative; }
+    #amz-ops .chart-wrap svg{ width:100%; height:auto; display:block; }
+    #amz-ops .crumb{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; }
+    #amz-ops .crumb button{ border:0; background:transparent; color:var(--primary); cursor:pointer; padding:3px 6px; border-radius:6px; }
+    #amz-ops .crumb button:hover{ background:var(--primary-soft); }
+    #amz-ops .crumb .sep{ color:var(--muted); }
+    #amz-ops .crumb .cur{ color:var(--text); font-weight:500; }
+    #amz-ops .bars{ display:flex; align-items:flex-end; gap:18px; height:180px; padding:20px 8px 0; position:relative; border-bottom:1px solid var(--border); }
+    #amz-ops .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; }
+    #amz-ops .bar{ width:100%; max-width:52px; border-radius:6px 6px 0 0; background:var(--primary); }
+    #amz-ops .bar.hot{ background:var(--red); }
+    #amz-ops .bar-col .name{ font-size:12px; color:var(--muted); }
+    #amz-ops .bar-col .pct{ font-size:12px; font-weight:600; }
+    #amz-ops .th-line{ position:absolute; left:8px; right:8px; border-top:1px dashed var(--red); }
+    #amz-ops .th-label{ position:absolute; right:4px; font-size:11px; color:var(--red); transform:translateY(-50%); }
+    #amz-ops .radio-row{ display:flex; gap:18px; flex-wrap:wrap; }
+    #amz-ops .radio-row label{ display:flex; align-items:center; gap:7px; cursor:pointer; }
+    #amz-ops .drop{ border:1.5px dashed var(--border); border-radius:12px; padding:34px 20px; text-align:center; color:var(--muted); background:var(--surface-2); }
+    #amz-ops .drop .ic{ width:34px; height:34px; margin:0 auto 8px; color:var(--primary); }
+    #amz-ops .drop b{ color:var(--text); }
+    #amz-ops .frow{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    #amz-ops .field{ display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--muted); }
+    #amz-ops .field input, #amz-ops .field select{ background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:7px 10px; color:var(--text); font-size:13px; min-width:150px; }
+    #amz-ops .note{ font-size:12px; color:var(--muted); background:var(--surface-2); border-radius:8px; padding:9px 12px; }
+    #amz-ops .note b{ color:var(--text); }
+    @media (max-width: 860px){
+      #amz-ops{ flex-direction:column; }
+      #amz-ops .sidebar{ width:100%; flex:0 0 auto; flex-direction:row; overflow-x:auto; gap:6px; }
+      #amz-ops .sidebar .brand{ padding:0 6px 0 0; }
+      #amz-ops .nav-item{ width:auto; white-space:nowrap; }
+      #amz-ops .nav-item span, #amz-ops .nav-group{ display:none; }
+      #amz-ops .kpis{ grid-template-columns: repeat(2, 1fr); }
+      #amz-ops .grid-2{ grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <aside class="sidebar">
+    <div class="brand"><span class="logo"><i data-lucide="bar-chart-3" aria-hidden="true"></i></span>亚马逊运营中台</div>
+    <div class="nav-group">总览</div>
+    <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>经营看板</span></button>
+    <button class="nav-item" data-view="drill"><i data-lucide="corner-down-right" aria-hidden="true"></i><span>下钻分析</span></button>
+    <button class="nav-item" data-view="trend"><i data-lucide="trending-up" aria-hidden="true"></i><span>历史趋势</span></button>
+    <div class="nav-group">执行</div>
+    <button class="nav-item" data-view="tasks"><i data-lucide="clipboard-list" aria-hidden="true"></i><span>任务中心</span></button>
+    <button class="nav-item" data-view="upload"><i data-lucide="upload" aria-hidden="true"></i><span>数据上传</span></button>
+    <div class="nav-group">配置</div>
+    <button class="nav-item" data-view="ai"><i data-lucide="sparkles" aria-hidden="true"></i><span>AI 分析助手</span></button>
+    <button class="nav-item" data-view="threshold"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>阈值设置</span></button>
+    <button class="nav-item" data-view="org"><i data-lucide="users" aria-hidden="true"></i><span>组织与权限</span></button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1 id="topbar-title">经营看板</h1>
+      <span class="spacer"></span>
+      <button class="select"><i data-lucide="globe" aria-hidden="true"></i>阿联酋站 <i data-lucide="chevron-down" aria-hidden="true"></i></button>
+      <button class="select"><i data-lucide="calendar" aria-hidden="true"></i>第 26 周 <i data-lucide="chevron-down" aria-hidden="true"></i></button>
+      <div class="avatar"><span class="dot">总</span><span>总监</span><i data-lucide="chevron-down" aria-hidden="true"></i></div>
+    </header>
+
+    <main class="content">
+      <!-- 经营看板 -->
+      <section class="view" id="view-dashboard">
+        <div class="kpis">
+          <div class="kpi"><div class="label">净销售额</div><div class="value">1,284,300 <span style="font-size:12px;color:var(--muted)">AED</span></div><div class="sub"><span class="up">▲ 12.4%</span><span class="label">较上周</span></div></div>
+          <div class="kpi"><div class="label">订单量</div><div class="value">8,642</div><div class="sub"><span class="up">▲ 5.1%</span><span class="label">较上周</span></div></div>
+          <div class="kpi"><div class="label">退款率</div><div class="value" style="color:var(--red)">18.2%</div><div class="sub"><span class="tag tag-red">超标 3.2%</span></div></div>
+          <div class="kpi"><div class="label">ACOS</div><div class="value" style="color:var(--red)">34.8%</div><div class="sub"><span class="tag tag-red">超标 4.8%</span></div></div>
+          <div class="kpi"><div class="label">订单毛利</div><div class="value">286,500 <span style="font-size:12px;color:var(--muted)">AED</span></div><div class="sub"><span class="down">▼ 2.3%</span><span class="label">较上周</span></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2>退款率趋势（近 8 周）</h2><span class="spacer"></span><span class="hint">红色虚线为阈值 15%</span></div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 560 200" role="img" aria-label="退款率近八周趋势折线图">
+                <line x1="40" y1="107.5" x2="540" y2="107.5" stroke="var(--red)" stroke-dasharray="5 5" stroke-width="1"/>
+                <line x1="40" y1="20" x2="40" y2="170" stroke="var(--border)" stroke-width="1"/>
+                <line x1="40" y1="170" x2="540" y2="170" stroke="var(--border)" stroke-width="1"/>
+                <text x="535" y="104" text-anchor="end" font-size="11" fill="var(--red)">阈值 15%</text>
+                <polyline points="40,117.5 111,122.5 183,100 254,71.3 326,90 397,68.8 469,50 540,67.5" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="40" cy="117.5" r="3" fill="var(--primary)"/><circle cx="111" cy="122.5" r="3" fill="var(--primary)"/><circle cx="183" cy="100" r="3" fill="var(--red)"/><circle cx="254" cy="71.3" r="3" fill="var(--red)"/><circle cx="326" cy="90" r="3" fill="var(--red)"/><circle cx="397" cy="68.8" r="3" fill="var(--red)"/><circle cx="469" cy="50" r="3" fill="var(--red)"/><circle cx="540" cy="67.5" r="4" fill="var(--red)"/>
+                <text x="40" y="188" font-size="11" fill="var(--muted)">W19</text><text x="111" y="188" font-size="11" fill="var(--muted)">W20</text><text x="183" y="188" font-size="11" fill="var(--muted)">W21</text><text x="254" y="188" font-size="11" fill="var(--muted)">W22</text><text x="326" y="188" font-size="11" fill="var(--muted)">W23</text><text x="397" y="188" font-size="11" fill="var(--muted)">W24</text><text x="469" y="188" font-size="11" fill="var(--muted)">W25</text><text x="540" y="188" text-anchor="end" font-size="11" fill="var(--muted)">W26</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>本月问题分布</h2><span class="spacer"></span><span class="hint">按问题类型</span></div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding-top:6px;">
+              <div><div class="frow" style="justify-content:space-between;font-size:12px;"><span>退款率超标</span><b class="num">34 个 msku</b></div><div style="height:8px;background:var(--surface-2);border-radius:4px;margin-top:6px;"><div style="width:72%;height:8px;background:var(--red);border-radius:4px;"></div></div></div>
+              <div><div class="frow" style="justify-content:space-between;font-size:12px;"><span>ACOS 超标</span><b class="num">21 个 msku</b></div><div style="height:8px;background:var(--surface-2);border-radius:4px;margin-top:6px;"><div style="width:45%;height:8px;background:var(--amber);border-radius:4px;"></div></div></div>
+              <div><div class="frow" style="justify-content:space-between;font-size:12px;"><span>负毛利 / 利润低</span><b class="num">9 个 msku</b></div><div style="height:8px;background:var(--surface-2);border-radius:4px;margin-top:6px;"><div style="width:19%;height:8px;background:var(--amber);border-radius:4px;"></div></div></div>
+              <div class="note">点击对应问题可下钻到具体部门、小组、运营员和 msku。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>超标预警</h2><span class="hint">共 34 条，需在本周处理</span><span class="spacer"></span><button class="btn"><i data-lucide="filter" aria-hidden="true"></i>筛选</button><button class="btn btn-primary"><i data-lucide="corner-down-right" aria-hidden="true"></i>批量下发任务</button></div>
+          <table class="table">
+            <thead><tr><th>负责人</th><th>店铺</th><th>MSKU</th><th>指标</th><th>当前值</th><th>阈值</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>廖秀清</td><td>lontime</td><td>ZLEV1BA0001BBFYB</td><td>ACOS</td><td class="num" style="color:var(--red)">46.2%</td><td>30%</td><td><span class="tag tag-red">超标</span></td><td><button class="btn">下发任务</button></td></tr>
+              <tr><td>刘琛</td><td>banbole</td><td>ZDCL36A0147BBRYB</td><td>退款率</td><td class="num" style="color:var(--red)">21.4%</td><td>15%</td><td><span class="tag tag-red">超标</span></td><td><button class="btn">下发任务</button></td></tr>
+              <tr><td>陈君鸿</td><td>lontime</td><td>ZPFC4BA0547BMXYA</td><td>退款率</td><td class="num" style="color:var(--red)">17.8%</td><td>15%</td><td><span class="tag tag-red">超标</span></td><td><button class="btn">下发任务</button></td></tr>
+              <tr><td>雷艳芳</td><td>lontime</td><td>ZTGL23A0053BBMYA</td><td>订单毛利</td><td class="num" style="color:var(--red)">-8.1%</td><td>≥0</td><td><span class="tag tag-red">亏损</span></td><td><button class="btn">下发任务</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 下钻分析 -->
+      <section class="view" id="view-drill" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>退款率下钻</h2><span class="hint">逐级点击查看更细层级</span></div>
+          <div class="crumb">
+            <button>公司</button><span class="sep">›</span>
+            <button>运营部门</button><span class="sep">›</span>
+            <span class="cur">小组（当前层级）</span>
+          </div>
+          <div class="bars" style="margin-top:14px;">
+            <span class="th-line" style="top:40%"></span>
+            <span class="th-label" style="top:40%;">阈值 15%</span>
+            <div class="bar-col"><span class="pct">9.2%</span><div class="bar" style="height:37%"></div><span class="name">一组</span></div>
+            <div class="bar-col"><span class="pct">14.8%</span><div class="bar" style="height:59%"></div><span class="name">二组</span></div>
+            <div class="bar-col"><span class="pct">22.6%</span><div class="bar hot" style="height:90%"></div><span class="name">三组</span></div>
+            <div class="bar-col"><span class="pct">18.4%</span><div class="bar hot" style="height:74%"></div><span class="name">四组</span></div>
+            <div class="bar-col"><span class="pct">12.1%</span><div class="bar" style="height:48%"></div><span class="name">五组</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>运营员明细</h2><span class="hint">点击「下钻」进入 msku 明细</span></div>
+          <table class="table">
+            <thead><tr><th>运营员</th><th>小组</th><th>退款率</th><th>退款量</th><th>销量</th><th>较上周</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>刘琛</td><td>三组</td><td class="num" style="color:var(--red)">21.4%</td><td class="num">126</td><td class="num">589</td><td><span class="up">▲ 3.1%</span></td><td><button class="btn">下钻</button></td></tr>
+              <tr><td>廖秀清</td><td>三组</td><td class="num" style="color:var(--red)">19.7%</td><td class="num">88</td><td class="num">446</td><td><span class="up">▲ 1.2%</span></td><td><button class="btn">下钻</button></td></tr>
+              <tr><td>陈君鸿</td><td>四组</td><td class="num" style="color:var(--red)">17.8%</td><td class="num">64</td><td class="num">360</td><td><span class="down">▼ 0.8%</span></td><td><button class="btn">下钻</button></td></tr>
+              <tr><td>雷艳芳</td><td>二组</td><td class="num">11.3%</td><td class="num">31</td><td class="num">274</td><td><span class="down">▼ 2.4%</span></td><td><button class="btn">下钻</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 历史趋势 -->
+      <section class="view" id="view-trend" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>公司各指标走势</h2><span class="spacer"></span><button class="select">近 12 周 <i data-lucide="chevron-down" aria-hidden="true"></i></button></div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 560 200" role="img" aria-label="公司指标走势图">
+              <line x1="40" y1="20" x2="40" y2="170" stroke="var(--border)" stroke-width="1"/><line x1="40" y1="170" x2="540" y2="170" stroke="var(--border)" stroke-width="1"/>
+              <polyline points="40,130 86,122 131,126 177,110 222,114 268,96 313,100 359,82 404,88 450,70 495,76 540,58" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>
+              <polyline points="40,150 86,146 131,140 177,132 222,128 268,120 313,114 359,104 404,98 450,86 495,80 540,70" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/>
+              <text x="450" y="66" font-size="11" fill="var(--primary)">净销售额</text><text x="450" y="130" font-size="11" fill="var(--amber)">退款率</text>
+            </svg>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>数据说明</h2></div>
+          <div class="note">数据按周累积后，可切换公司 / 部门 / 小组 / 运营员 / msku 五个层级，查看任意指标的时间变化趋势，辅助判断走向。</div>
+        </div>
+      </section>
+
+      <!-- 任务中心 -->
+      <section class="view" id="view-tasks" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>任务列表</h2><span class="hint">下发 → 执行 → 反馈 → 检查 闭环</span><span class="spacer"></span><button class="btn btn-primary"><i data-lucide="plus" aria-hidden="true"></i>下发任务</button></div>
+          <div class="frow" style="margin-bottom:10px;">
+            <button class="btn">全部</button><button class="btn">待处理</button><button class="btn">进行中</button><button class="btn">已完成</button><button class="btn">已逾期</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>任务</th><th>负责人</th><th>关联 MSKU</th><th>截止</th><th>状态</th><th>最新反馈</th></tr></thead>
+            <tbody>
+              <tr><td>处理高退货率 msku（退款率 21.4%）</td><td>刘琛</td><td>ZDCL36A0147BBRYB</td><td>本周五</td><td><span class="tag tag-amber">进行中</span></td><td>已优化 Listing 主图，待观察</td></tr>
+              <tr><td>降低 ACOS 至 30% 以内</td><td>廖秀清</td><td>ZLEV1BA0001BBFYB</td><td>本周五</td><td><span class="tag tag-red">已逾期</span></td><td>广告预算已下调 20%</td></tr>
+              <tr><td>排查负毛利原因并给出方案</td><td>雷艳芳</td><td>ZTGL23A0053BBMYA</td><td>下周三</td><td><span class="tag tag-gray">待处理</span></td><td>—</td></tr>
+              <tr><td>处理退款率超标 msku</td><td>陈君鸿</td><td>ZPFC4BA0547BMXYA</td><td>上周五</td><td><span class="tag tag-green">已完成</span></td><td>已联系客服整改，退款率降至 13.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 数据上传 -->
+      <section class="view" id="view-upload" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>上传数据</h2><span class="hint">业务数字只能在 Excel 修改后重新上传</span></div>
+          <div class="drop"><i data-lucide="upload" class="ic" aria-hidden="true"></i><div><b>点击选择或拖入 Excel / CSV 文件</b></div><div style="font-size:12px;margin-top:4px;">系统会检查表头结构和数据合法性，并提示错误行号</div></div>
+          <div class="frow" style="margin-top:14px;">
+            <div class="radio-row">
+              <label><input type="radio" name="mode" checked>新增数据（第 27 周）</label>
+              <label><input type="radio" name="mode">覆盖数据</label>
+            </div>
+            <div class="field"><span>覆盖周次</span><select disabled><option>第 25 周（已上传）</option><option>第 26 周（已上传）</option></select></div>
+            <button class="btn btn-primary"><i data-lucide="arrow-up-to-line" aria-hidden="true"></i>开始上传</button>
+          </div>
+          <div class="note" style="margin-top:12px;">规则：同一周的数据可以覆盖，历史快照永不物理删除，覆盖会保存为新版本，任何一周的原始提交都能翻出来。</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>上传记录</h2></div>
+          <table class="table">
+            <thead><tr><th>期数</th><th>上传时间</th><th>上传人</th><th>类型</th><th>版本</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>第 26 周</td><td>2026-11-24 09:12</td><td>数据统计专员</td><td>新增</td><td>v1</td><td><span class="tag tag-green">成功</span></td></tr>
+              <tr><td>第 25 周</td><td>2026-11-17 10:05</td><td>数据统计专员</td><td>覆盖</td><td>v2</td><td><span class="tag tag-green">成功</span></td></tr>
+              <tr><td>第 25 周</td><td>2026-11-17 08:40</td><td>数据统计专员</td><td>新增</td><td>v1</td><td><span class="tag tag-green">成功</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AI 助手 -->
+      <section class="view" id="view-ai" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>AI 分析助手</h2><span class="hint">把数据和指令发给 AI，生成分析建议</span></div>
+          <div class="frow">
+            <div class="field"><span>模型</span><select><option>DeepSeek</option><option>Kimi</option><option>ChatGPT</option><option>Gemini</option></select></div>
+            <div class="field"><span>分析模板</span><select><option>退货率高原因分析</option><option>广告 ACOS 优化</option><option>滞销原因分析</option></select></div>
+            <div class="field"><span>数据范围</span><select><option>本周 · 全部 msku</option><option>本周 · 超标 msku</option></select></div>
+          </div>
+          <div class="note" style="margin-top:12px;">点击「开始分析」后，系统会把对应数据按模板整理成指令发送给所选模型，AI 返回原因分析与优化建议。</div>
+          <div style="margin-top:12px;"><button class="btn btn-primary"><i data-lucide="sparkles" aria-hidden="true"></i>开始分析</button></div>
+        </div>
+      </section>
+
+      <!-- 阈值设置 -->
+      <section class="view" id="view-threshold" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>阈值设置</h2><span class="hint">修改会记录日志（谁、何时、改前改后）</span></div>
+          <table class="table">
+            <thead><tr><th>指标</th><th>阈值</th><th>触发条件</th><th>更新时间</th></tr></thead>
+            <tbody>
+              <tr><td>退款率</td><td class="num">15%</td><td>高于阈值报警</td><td>2026-11-01</td></tr>
+              <tr><td>ACOS</td><td class="num">30%</td><td>高于阈值报警</td><td>2026-11-01</td></tr>
+              <tr><td>订单毛利</td><td class="num">≥ 0</td><td>低于 0 报亏损</td><td>2026-11-01</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 组织与权限 -->
+      <section class="view" id="view-org" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>组织与权限</h2><span class="hint">公司 → 部门 → 小组 → 运营员 → msku</span></div>
+          <div class="note"><b>角色：</b>总监、部门主管、小组长、运营员、数据统计专员、技术员（暂不启用）。所有角色都能查看全公司数据；任务下发权限按组织层级分配，仅总监可管理组织、账号与阈值。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById("amz-ops");
+      var navs = root.querySelectorAll(".nav-item");
+      var views = root.querySelectorAll(".view");
+      var titleEl = document.getElementById("topbar-title");
+      var titles = { dashboard: "经营看板", drill: "下钻分析", trend: "历史趋势", tasks: "任务中心", upload: "数据上传", ai: "AI 分析助手", threshold: "阈值设置", org: "组织与权限" };
+      var uploadRadios = root.querySelectorAll('input[name="mode"]');
+      var weekSelect = root.querySelector(".field select");
+      navs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          navs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var v = btn.getAttribute("data-view");
+          views.forEach(function (s) { s.hidden = (s.id !== "view-" + v); });
+          if (titleEl && titles[v]) { titleEl.textContent = titles[v]; }
+        });
+      });
+      uploadRadios.forEach(function (r) {
+        r.addEventListener("change", function () {
+          if (weekSelect) { weekSelect.disabled = (r.value !== "覆盖数据"); }
+        });
+      });
+    })();
+  </script>
+</div>

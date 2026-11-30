@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚马逊运营中台 · 界面 Demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3f4f6; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+  <iframe src="./amazon-ops-dashboard-mockup.html" title="亚马逊运营中台界面演示"></iframe>
+  <script>
+    (function () {
+      var frame = document.querySelector("iframe");
+      frame.addEventListener("load", function () {
+        try {
+          var doc = frame.contentDocument;
+          var s = doc.createElement("script");
+          s.src = "https://unpkg.com/lucide@latest/dist/umd/lucide.min.js";
+          s.onload = function () {
+            try { frame.contentWindow.lucide.createIcons(); } catch (e) {}
+          };
+          doc.body.appendChild(s);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
