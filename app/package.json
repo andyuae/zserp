@@ -1,0 +1,39 @@
+{
+  "name": "zserp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vue-tsc --noEmit && vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@vueuse/core": "^15.1.0",
+    "dayjs": "^1.11.23",
+    "echarts": "^5.6.0",
+    "element-plus": "^2.14.9",
+    "exceljs": "^4.4.0",
+    "papaparse": "^5.7.1",
+    "pinia": "^4.1.0",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "sortablejs": "^1.15.7",
+    "vue": "^3.5.46",
+    "vue-echarts": "^7.0.3",
+    "vue-router": "^4.6.5",
+    "vxe-table": "^4.24.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/sortablejs": "^1.15.9",
+    "@vitejs/plugin-vue": "^6.1.0",
+    "sass": "^1.108.2",
+    "typescript": "^5.9.3",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^6.4.6",
+    "vue-tsc": "^3.3.14"
+  }
+}
